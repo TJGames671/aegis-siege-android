@@ -23,7 +23,7 @@ jobs:
           echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 --decode > app/release-key.jks
         working-directory: android
       - name: Install dependencies and build web bundle
-        run: npm install && npm run build # Or yarn build / bun run build depending on your project
+        run: npm install --legacy-peer-deps && npm run build
       - name: Sync Capacitor Android
         run: npx cap sync android
       - name: Make gradlew executable
