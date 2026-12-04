@@ -1,0 +1,24 @@
+name: Generate Keystore
+on: workflow_dispatch
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Keystore File
+        run: |
+          keytool -genkey -v -keystore release-key.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias game-alias \
+            -storepass "MySecurePassword123" \
+            -keypass "MySecurePassword123" \
+            -dname "CN=GameDev, OU=Development, O=MyCompany, L=City, ST=State, C=US"
+
+      - name: Print Permanent SHA-1
+        run: |
+          keytool -list -v -keystore release-key.jks -alias game-alias -storepass "MySecurePassword123"
+
+      - name: Print Base64 String for GitHub Secrets
+        run: |
+          base64 -w 0 release-key.jks
+          echo ""
