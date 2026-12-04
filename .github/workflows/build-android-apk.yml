@@ -17,12 +17,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-
       - name: Decode Permanent Keystore
         run: |
           mkdir -p app
           echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 --decode > app/release-key.jks
         working-directory: android
+      - name: Install dependencies and build web bundle
+        run: npm install && npm run build # Or yarn build / bun run build depending on your project
+      - name: Sync Capacitor Android
+        run: npx cap sync android
       - name: Make gradlew executable
         run: chmod +x ./gradlew
         working-directory: android
