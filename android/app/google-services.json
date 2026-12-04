@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "236331515396",
+    "project_id": "gen-lang-client-0193723802",
+    "storage_bucket": "gen-lang-client-0193723802.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:236331515396:android:d9d53c36692b65d657ff51",
+        "android_client_info": {
+          "package_name": "com.tjgames.aegissiege"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "236331515396-fnt11lp4pjs9dumk1uquocg0h0afqm52.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGdlwcaJ2RZSqoGr5DkqiFWIZ-3mmgCPQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "236331515396-fnt11lp4pjs9dumk1uquocg0h0afqm52.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
